@@ -72,6 +72,7 @@ export interface UpdateProfileRequest {
 export interface Profile {
   userName: string | null;
   bio: string | null;
+  photoUrl: string | null;
 }
 
 // GET /api/v1/users/me
