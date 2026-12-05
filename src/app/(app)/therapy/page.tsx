@@ -201,9 +201,9 @@ export default function TherapyPage() {
           )}
 
           {therapistsLoading && (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,272px))] gap-5">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,260px))] gap-5">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="aspect-[3/4] animate-pulse rounded-[20px] bg-white/60" />
+                <div key={i} className="h-72 animate-pulse rounded-[20px] bg-white/60" />
               ))}
             </div>
           )}
@@ -211,7 +211,7 @@ export default function TherapyPage() {
           {!therapistsLoading && !therapistsErrored && (
             <>
               {filteredTherapists.length > 0 ? (
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,272px))] gap-5">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,260px))] gap-5">
                   {filteredTherapists.map((t, i) => (
                     <TherapistCard
                       key={t.id}
