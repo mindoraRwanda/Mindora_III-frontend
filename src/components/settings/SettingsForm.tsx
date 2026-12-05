@@ -42,8 +42,9 @@ export function SettingsForm() {
   const [profileSaved, setProfileSaved] = useState(false);
   const [pendingKey, setPendingKey] = useState<keyof NotificationPreferences | null>(null);
   const [photoUploading, setPhotoUploading] = useState(false);
-  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [photoSaved, setPhotoSaved] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isTherapist = user?.role === "THERAPIST";
@@ -56,12 +57,15 @@ export function SettingsForm() {
       return;
     }
     setPhotoError(null);
+    setPhotoSaved(false);
+    setPhotoPreview(URL.createObjectURL(file));
     setPhotoUploading(true);
     try {
-      const result = await uploadProfilePhoto(file);
-      setPhotoUrl(result.photoUrl);
+      await uploadProfilePhoto(file);
+      setPhotoSaved(true);
     } catch {
       setPhotoError("Upload failed. Please try again.");
+      setPhotoPreview(null);
     } finally {
       setPhotoUploading(false);
     }
@@ -148,9 +152,9 @@ export function SettingsForm() {
                   <div className="space-y-1.5">
                     <Label>Profile photo</Label>
                     <div className="flex items-center gap-4">
-                      {(photoUrl ?? profile?.profile?.photoUrl) && (
+                      {(photoPreview ?? profile?.profile?.photoUrl) && (
                         <img
-                          src={photoUrl ?? profile?.profile?.photoUrl ?? ""}
+                          src={photoPreview ?? profile?.profile?.photoUrl ?? ""}
                           alt="Profile"
                           className="h-16 w-16 rounded-full object-cover border-2 border-mindora-purple"
                         />
@@ -176,6 +180,11 @@ export function SettingsForm() {
                         </p>
                         {photoError && (
                           <p className="mt-1 text-[11.5px] text-red-600">{photoError}</p>
+                        )}
+                        {photoSaved && !photoUploading && (
+                          <p className="mt-1 text-[11.5px] font-medium text-mindora-success">
+                            Photo uploaded!
+                          </p>
                         )}
                       </div>
                     </div>
