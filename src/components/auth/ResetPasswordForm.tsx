@@ -42,7 +42,7 @@ export function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white px-4">
+      <div className="flex min-h-dvh items-center justify-center bg-white px-4">
         <div className="w-full max-w-md text-center">
           <MindoraLogo />
           <h1 className="mt-8 text-2xl font-bold text-foreground">Invalid reset link</h1>
@@ -80,7 +80,7 @@ export function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white px-4">
+      <div className="flex min-h-dvh items-center justify-center bg-white px-4">
         <div className="w-full max-w-md text-center">
           <MindoraLogo />
           <div className="mt-8">
@@ -101,7 +101,7 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-white px-4">
       <div className="w-full max-w-md">
         <MindoraLogo />
         <h1 className="mt-8 text-2xl font-bold text-foreground">Set a new password</h1>

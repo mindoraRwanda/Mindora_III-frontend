@@ -92,7 +92,7 @@ export function SignupForm() {
   };
 
   return (
-    <div className="flex h-full min-h-screen flex-col px-8 py-8 lg:px-12 lg:py-10 xl:px-16">
+    <div className="flex h-full min-h-dvh flex-col px-6 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-10 xl:px-16">
       <div className="flex items-center justify-between">
         <div className="flex flex-col gap-3">
           <BackLink fallback="/" />

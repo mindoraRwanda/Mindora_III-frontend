@@ -51,7 +51,7 @@ export default function TherapistSchedulePage() {
   );
 
   return (
-    <div className="min-h-full bg-white px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-full bg-white px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-9 lg:px-10 lg:py-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-[28px] font-bold tracking-tight text-foreground">Schedule</h1>
@@ -62,7 +62,7 @@ export default function TherapistSchedulePage() {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-[160px]"
+            className="w-full sm:w-40"
           />
           {date && (
             <Button variant="outline" size="sm" onClick={() => setDate("")}>

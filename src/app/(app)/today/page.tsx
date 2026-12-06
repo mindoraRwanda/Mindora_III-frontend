@@ -61,7 +61,7 @@ export default function TodayPage() {
   const streakLabel = streak ? (streak.streak === 1 ? "1 day" : `${streak.streak} days`) : null;
 
   return (
-    <div className="min-h-full bg-[#eae6f4] px-6 py-8 lg:px-11 lg:py-9">
+    <div className="min-h-full bg-[#eae6f4] px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-9 lg:px-11 lg:py-9">
       <div className="mx-auto max-w-3xl">
         {/* Header: greeting + streak */}
         <header className="mb-7 flex flex-wrap items-end justify-between gap-6">
@@ -71,7 +71,7 @@ export default function TodayPage() {
                 {getFormattedDate()}
               </span>
             </div>
-            <h1 className="text-[32px] font-extrabold leading-[1.05] tracking-tight text-foreground lg:text-[42px]">
+            <h1 className="text-[26px] font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-[32px] lg:text-[42px]">
               {getGreeting()}, {firstName}
             </h1>
             <p className="mt-3 max-w-[46ch] text-[15.5px] leading-relaxed text-[#6a6383]">
@@ -107,7 +107,7 @@ export default function TodayPage() {
 
         {/* Daily check-in banner — wide rectangle */}
         <section className="mb-6">
-          <div className="relative flex items-center overflow-hidden rounded-[28px] bg-gradient-to-r from-[#efeafa] via-[#e6dff6] to-[#ded4f4] px-8 py-7 shadow-[12px_12px_26px_#cbc4de,-12px_-12px_26px_#fdfbff] lg:px-10 lg:py-8">
+          <div className="relative flex items-center overflow-hidden rounded-[28px] bg-gradient-to-r from-[#efeafa] via-[#e6dff6] to-[#ded4f4] px-5 py-6 shadow-[12px_12px_26px_#cbc4de,-12px_-12px_26px_#fdfbff] sm:px-8 sm:py-7 lg:px-10 lg:py-8">
             <div className="pointer-events-none absolute -right-20 -top-20 h-[260px] w-[260px] rounded-full bg-[#e8e1f8] shadow-[inset_10px_10px_24px_#d2c9ea,inset_-10px_-10px_24px_#fdfbff]" />
             <div className="relative flex flex-1 flex-wrap items-center justify-between gap-6">
               <div>
@@ -115,7 +115,7 @@ export default function TodayPage() {
                   <span className="h-[7px] w-[7px] rounded-full bg-mindora-purple" />
                   DAILY CHECK-IN
                 </span>
-                <h2 className="mt-3 text-[24px] font-extrabold leading-tight tracking-tight text-[#2c1c55] lg:text-[28px]">
+                <h2 className="mt-3 text-[20px] font-extrabold leading-tight tracking-tight text-[#2c1c55] sm:text-[24px] lg:text-[28px]">
                   How are you feeling today?
                 </h2>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#5d4d85]">

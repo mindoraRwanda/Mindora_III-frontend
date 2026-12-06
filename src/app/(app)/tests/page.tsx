@@ -4,7 +4,7 @@ import { TESTS } from "@/lib/mock-data/tests";
 
 export default function AppTestsPage() {
   return (
-    <div className="min-h-full bg-[#eae6f4] px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-full bg-[#eae6f4] px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-9 lg:px-10 lg:py-10">
       <div className="mx-auto max-w-4xl">
         <div className="mb-6">
           <h1 className="text-[28px] font-bold tracking-tight text-foreground">Test</h1>
@@ -19,7 +19,7 @@ export default function AppTestsPage() {
             No tests are available right now.
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3">
             {TESTS.map((test) => (
               <Link
                 key={test.id}

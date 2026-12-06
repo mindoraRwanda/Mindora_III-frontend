@@ -15,7 +15,7 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-white px-6 text-center">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-white px-6 text-center">
       <p className="text-lg font-bold text-foreground">Something went wrong.</p>
       <p className="max-w-sm text-sm text-muted-foreground">
         That wasn&apos;t supposed to happen. Try again, or come back in a moment.

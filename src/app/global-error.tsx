@@ -19,7 +19,7 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col items-center justify-center gap-4 bg-white px-6 text-center font-sans">
+      <body className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-white px-6 text-center font-sans">
         <p className="text-lg font-bold text-gray-900">Something went wrong.</p>
         <p className="max-w-sm text-sm text-gray-500">
           Please refresh the page. If this keeps happening, come back a bit later.

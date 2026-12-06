@@ -128,7 +128,7 @@ export function GetMatchedFlow() {
   }
 
   return (
-    <div className="min-h-screen bg-white px-4 py-6 sm:px-6">
+    <div className="min-h-dvh bg-white px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-4xl">
         <div className="flex items-center gap-3">
           <button

@@ -6,6 +6,7 @@ import { CalendarClock, LayoutDashboard, LogOut, Users, Clock, Settings } from "
 import { MindoraLogo } from "@/components/brand/MindoraLogo";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useAuth } from "@/contexts/AuthContext";
+import { useSidebar } from "@/contexts/SidebarContext";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ export function TherapistSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout } = useAuth();
+  const { close } = useSidebar();
   const { data: profile } = useMyProfile();
 
   const displayName = profile?.profile?.userName ?? user?.email ?? "Therapist";
@@ -37,7 +39,7 @@ export function TherapistSidebar() {
   }
 
   return (
-    <aside className="flex h-full w-[220px] shrink-0 flex-col self-stretch bg-mindora-sidebar text-white">
+    <aside className="flex h-full w-full shrink-0 flex-col self-stretch bg-mindora-sidebar text-white md:w-55">
       <div className="flex items-center justify-between px-5 py-5">
         <MindoraLogo variant="light" size="md" />
         <NotificationBell />
@@ -54,6 +56,7 @@ export function TherapistSidebar() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={close}
               className={cn(
                 "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
                 isActive

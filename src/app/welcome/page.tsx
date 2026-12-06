@@ -9,7 +9,7 @@ const featureIcons = [RefreshCw, CalendarHeart, PenLine, MessageCircle];
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-dvh flex-col bg-white">
       <RedirectIfAuthenticated />
       <header className="flex items-center justify-between px-6 py-5 lg:px-14">
         <MindoraLogo showTagline={false} size="md" />

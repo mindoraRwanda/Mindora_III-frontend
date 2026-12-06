@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { CalendarClock, Clock, LayoutDashboard, Lock, LogOut, Settings, Users } from "lucide-react";
 import { MindoraLogo } from "@/components/brand/MindoraLogo";
 import { useAuth } from "@/contexts/AuthContext";
+import { useSidebar } from "@/contexts/SidebarContext";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ const navItems = [
 export function PendingTherapistSidebar() {
   const router = useRouter();
   const { user, logout } = useAuth();
+  const { close } = useSidebar();
   const { data: profile } = useMyProfile();
 
   const displayName = profile?.profile?.userName ?? user?.email ?? "Therapist";
@@ -32,7 +34,7 @@ export function PendingTherapistSidebar() {
   }
 
   return (
-    <aside className="flex h-full w-[220px] shrink-0 flex-col self-stretch bg-mindora-sidebar text-white">
+    <aside className="flex h-full w-full shrink-0 flex-col self-stretch bg-mindora-sidebar text-white md:w-55">
       <div className="flex items-center justify-between px-5 py-5">
         <MindoraLogo variant="light" size="md" />
       </div>

@@ -20,7 +20,7 @@ export default function OAuthSuccessPage() {
   }, [isLoading, isAuthenticated, user, router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white">
+    <div className="flex min-h-dvh items-center justify-center bg-white">
       <div className="h-8 w-8 animate-spin rounded-full border-2 border-mindora-purple border-t-transparent" />
     </div>
   );

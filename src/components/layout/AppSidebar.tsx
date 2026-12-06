@@ -7,6 +7,7 @@ import { MindoraLogo } from "@/components/brand/MindoraLogo";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { useSidebar } from "@/contexts/SidebarContext";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import { useMoodToday } from "@/hooks/useMood";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ export function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout } = useAuth();
+  const { close } = useSidebar();
   const { data: profile } = useMyProfile();
   const { data: today } = useMoodToday();
 
@@ -48,7 +50,7 @@ export function AppSidebar() {
   }
 
   return (
-    <aside className="flex h-full w-[220px] shrink-0 flex-col self-stretch bg-mindora-sidebar text-white">
+    <aside className="flex h-full w-full shrink-0 flex-col self-stretch bg-mindora-sidebar text-white md:w-55">
       <div className="flex items-center justify-between px-5 py-5">
         <MindoraLogo variant="light" size="md" href="/today" />
         <NotificationBell />
@@ -66,6 +68,7 @@ export function AppSidebar() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={close}
               className={cn(
                 "flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[14px] font-medium transition-shadow",
                 isActive

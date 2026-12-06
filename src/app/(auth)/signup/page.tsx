@@ -4,10 +4,10 @@ import { SignupForm } from "@/components/auth/SignupForm";
 
 export default function SignupPage() {
   return (
-    <div className="grid min-h-screen lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+    <div className="grid min-h-dvh md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <SignupBrandingPanel />
       <div className="flex flex-col bg-white">
-        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+        <Suspense fallback={<div className="min-h-dvh bg-white" />}>
           <SignupForm />
         </Suspense>
       </div>

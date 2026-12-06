@@ -84,7 +84,7 @@ export default function AdminTherapistApplicationsPage() {
   }
 
   return (
-    <div className="min-h-full bg-[#eae6f4] px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-full bg-[#eae6f4] px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-9 lg:px-10 lg:py-10">
       <div className="mb-6">
         <h1 className="text-[28px] font-bold tracking-tight text-foreground">
           Therapist Applications
@@ -99,7 +99,7 @@ export default function AdminTherapistApplicationsPage() {
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder="Search by name, email, or license number"
-          className="h-12 w-[280px] rounded-xl"
+          className="h-12 w-full rounded-xl sm:w-70"
         />
         <Select
           value={status}
@@ -108,7 +108,7 @@ export default function AdminTherapistApplicationsPage() {
             setPage(1);
           }}
         >
-          <SelectTrigger className="h-12 w-[220px] rounded-xl border-0 bg-transparent px-4 shadow-[inset_3px_3px_7px_#cdc6e0,inset_-3px_-3px_7px_#fdfbff]">
+          <SelectTrigger className="h-12 w-full rounded-xl border-0 bg-transparent px-4 shadow-[inset_3px_3px_7px_#cdc6e0,inset_-3px_-3px_7px_#fdfbff] sm:w-55">
             <SelectValue placeholder="All statuses" />
           </SelectTrigger>
           <SelectContent>
