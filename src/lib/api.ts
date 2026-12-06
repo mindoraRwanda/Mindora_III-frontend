@@ -1,5 +1,13 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.mindora.rw";
 
+// Normalise a photo URL from the backend: absolute URLs pass through,
+// relative paths (e.g. /api/v1/users/photos/xxx.jpg) get the API host prepended.
+export function resolvePhotoUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  return `${API_URL}${url.startsWith("/") ? "" : "/"}${url}`;
+}
+
 // Token stored in memory - never in localStorage (XSS protection)
 // Access token lives in React state via AuthContext
 // Refresh token lives in HttpOnly cookie set by Auth Service

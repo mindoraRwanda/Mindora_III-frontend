@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { TherapistProfile } from "@/types/domain";
+import { resolvePhotoUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const AVATAR_COLORS = ["bg-mindora-purple-dark", "bg-mindora-purple", "bg-mindora-purple-light"];
@@ -24,7 +25,8 @@ interface TherapistCardProps {
 
 export function TherapistCard({ therapist, index, onBook }: TherapistCardProps) {
   const [photoFailed, setPhotoFailed] = useState(false);
-  const showPhoto = !!therapist.photoUrl && !photoFailed;
+  const photoSrc = resolvePhotoUrl(therapist.photoUrl);
+  const showPhoto = !!photoSrc && !photoFailed;
 
   return (
     <div className="flex flex-col items-center rounded-[20px] bg-white p-6 shadow-[10px_10px_22px_#cbc4de,-10px_-10px_22px_#fdfbff] transition-shadow hover:shadow-[12px_12px_28px_#c0b8d6,-8px_-8px_20px_#fdfbff]">
@@ -32,7 +34,7 @@ export function TherapistCard({ therapist, index, onBook }: TherapistCardProps) 
       <div className="relative mb-4">
         {showPhoto ? (
           <img
-            src={therapist.photoUrl!}
+            src={photoSrc}
             alt={therapist.userName ?? "Therapist"}
             loading="lazy"
             onError={() => setPhotoFailed(true)}

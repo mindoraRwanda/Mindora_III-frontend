@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useMyProfile, useUpdateProfile } from "@/hooks/useMyProfile";
 import { useUpdateNotificationPreferences, useUserPreferences } from "@/hooks/useNotifications";
 import { uploadProfilePhoto } from "@/lib/user-api";
+import { resolvePhotoUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { NotificationPreferences } from "@/types/domain";
 
@@ -96,7 +97,7 @@ export function SettingsForm() {
   }
 
   return (
-    <div className="min-h-full bg-[#eae6f4] px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-full bg-[#eae6f4] px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-9 lg:px-10 lg:py-10">
       <div className="mx-auto max-w-2xl">
         <div className="mb-6">
           <h1 className="text-[28px] font-bold tracking-tight text-foreground">Settings</h1>
@@ -152,9 +153,9 @@ export function SettingsForm() {
                   <div className="space-y-1.5">
                     <Label>Profile photo</Label>
                     <div className="flex items-center gap-4">
-                      {(photoPreview ?? profile?.profile?.photoUrl) && (
+                      {(photoPreview ?? resolvePhotoUrl(profile?.profile?.photoUrl)) && (
                         <img
-                          src={photoPreview ?? profile?.profile?.photoUrl ?? ""}
+                          src={photoPreview ?? resolvePhotoUrl(profile?.profile?.photoUrl) ?? ""}
                           alt="Profile"
                           className="h-16 w-16 rounded-full object-cover border-2 border-mindora-purple"
                         />
